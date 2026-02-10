@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Madam Jii 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background: linear-gradient(135deg,#ffcce6,#ff99cc,#ff66b2);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:'Great Vibes', cursive;
+  text-align:center;
+}
+
+/* Romantic Glow Title */
+h1{
+  font-size:42px;
+  color:white;
+  text-shadow:0 0 20px #ff1493,0 0 40px #ff69b4;
+  margin-bottom:20px;
+}
+
+/* Teddy */
+.teddy-container{
+  position:relative;
+}
+
+#teddy{
+  width:300px;
+  cursor:pointer;
+  animation: float 3s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+#shadow{
+  position:absolute;
+  bottom:-15px;
+  left:50%;
+  transform:translateX(-50%);
+  width:200px;
+  height:30px;
+  background:rgba(0,0,0,0.2);
+  border-radius:50%;
+  filter:blur(10px);
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-18px);}
+  100%{transform:translateY(0);}
+}
+
+.bounce{
+  animation:bounce 0.4s ease;
+}
+
+@keyframes bounce{
+  0%{transform:scale(1);}
+  30%{transform:scale(1.2);}
+  60%{transform:scale(0.95);}
+  100%{transform:scale(1);}
+}
+
+/* Message Box */
+#message{
+  margin-top:30px;
+  padding:20px 35px;
+  border-radius:30px;
+  font-size:26px;
+  color:#ff1493;
+  background:rgba(255,255,255,0.85);
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  min-height:40px;
+}
+
+/* Sparkles */
+.sparkle{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:white;
+  border-radius:50%;
+  animation:sparkle 0.6s ease-out forwards;
+}
+
+@keyframes sparkle{
+  to{
+    transform:translateY(-40px) scale(0);
+    opacity:0;
+  }
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  animation:floatHearts linear infinite;
+  opacity:0.7;
+}
+
+@keyframes floatHearts{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+/* Falling Flowers */
+.flower{
+  position:absolute;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Tap Your Teddy 💕</h1>
+
+<div class="teddy-container">
+  <img id="teddy" src="teddy.png" onclick="playTeddy(event)">
+  <div id="shadow"></div>
+</div>
+
+<div id="message"></div>
+
+<audio id="voice"></audio>
+
+<script>
+let tapCount = 0;
+
+const messages = [
+  "lady hitler… no being strict today… only hugs allowed…",
+  "commander… i belong to you now… official teddy status…",
+  "madam jii… smile a little… please…",
+  "i love you… more than chocolates… more than sleep… and that is serious…"
+];
+
+const sounds = [
+  "1.mp3",
+  "2.mp3",
+  "3.mp3",
+  "4.mp3"
+];
+
+function playTeddy(e){
+  const teddy=document.getElementById("teddy");
+  const audio=document.getElementById("voice");
+
+  teddy.classList.remove("bounce");
+  void teddy.offsetWidth;
+  teddy.classList.add("bounce");
+
+  if(tapCount>=messages.length){tapCount=0;}
+
+  document.getElementById("message").innerText=messages[tapCount];
+  audio.src=sounds[tapCount];
+  audio.play();
+
+  createSparkles(e);
+  tapCount++;
+}
+
+function createSparkles(e){
+  for(let i=0;i<10;i++){
+    const sparkle=document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.left=(e.clientX+Math.random()*30-15)+"px";
+    sparkle.style.top=(e.clientY+Math.random()*30-15)+"px";
+    document.body.appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),600);
+  }
+}
+
+/* Floating Hearts */
+for(let i=0;i<20;i++){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+  heart.style.fontSize=(20+Math.random()*20)+"px";
+  document.body.appendChild(heart);
+}
+
+/* Falling Flowers */
+for(let i=0;i<15;i++){
+  const flower=document.createElement("div");
+  flower.classList.add("flower");
+  flower.innerText="🌸";
+  flower.style.left=Math.random()*100+"vw";
+  flower.style.animationDuration=(6+Math.random()*6)+"s";
+  flower.style.fontSize=(20+Math.random()*20)+"px";
+  document.body.appendChild(flower);
+}
+
+/* Welcome Audio */
+window.onload=function(){
+  const audio=document.getElementById("voice");
+  audio.src="welcome.mp3";
+  audio.play();
+};
+</script>
+
+</body>
+</html>
